@@ -92,6 +92,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m scripts.run_all_experiments
 ```
 
+### 部署到Streamlit Community Cloud
+
+仓库已提供根目录 `requirements.txt`，云端入口文件为 `app/Home.py`。在
+[Streamlit Community Cloud](https://share.streamlit.io/) 使用GitHub登录后创建应用，
+选择本仓库的 `main` 分支和上述入口文件即可。Python版本选择3.12；应用不需要密钥。
+
 ## 阶段 3 合成曲线与默认场景
 
 `data/raw/synthetic_24h_profiles.csv` 是人工构造的教学曲线，不是实测数据：
