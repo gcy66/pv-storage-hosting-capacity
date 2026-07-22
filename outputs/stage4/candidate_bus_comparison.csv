@@ -1,0 +1,4 @@
+bus_id,hosting_capacity_mw,penetration_rate,upper_bound_mw,limiting_constraint,limiting_hour,limiting_element_id,stop_reason
+17,0.484375,0.1303835800807537,0.4921875,proxy_thermal,12,16,capacity_tolerance_reached
+24,0.8515625,0.2292227456258412,0.859375,proxy_thermal,12,23,capacity_tolerance_reached
+32,0.4609375,0.12407469717362046,0.46875,proxy_thermal,12,31,capacity_tolerance_reached

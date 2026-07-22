@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pv-storage-hosting-capacity"
+version = "0.1.0"
+description = "IEEE 33节点配电网光伏承载力与储能优化分析平台"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26,<2.5",
+    "pandas>=2.2,<3.1",
+    "pandapower>=3.2,<3.6",
+    "scipy>=1.14,<2.0",
+    "streamlit>=1.45,<2.0",
+    "plotly>=6.0,<7.0",
+    "matplotlib>=3.9,<4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

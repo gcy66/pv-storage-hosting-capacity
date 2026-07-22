@@ -1,0 +1,4 @@
+case,hosting_capacity_mw,penetration_rate,upper_bound_mw,base_case_feasible,stop_reason,limiting_constraint,limiting_hour,limiting_element_type,limiting_element_id,limiting_actual,limiting_value
+absolute,0.0,0.0,0.0,False,base_case_infeasible,voltage_lower,0,bus,15.0,0.9493417738536644,0.94999
+relative_no_thermal,3.0,0.8075370121130552,3.0078125,True,capacity_tolerance_reached,reverse_flow,12,grid,,0.5063623723935962,0.5
+relative_with_proxy,1.21875,0.3280619111709287,1.2265625,True,capacity_tolerance_reached,proxy_thermal,12,branch,16.0,100.0595028112845,100.0
