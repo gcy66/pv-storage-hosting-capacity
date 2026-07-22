@@ -1,5 +1,12 @@
 """储能规则与优化调度对比。"""
 
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 import pandas as pd
 import streamlit as st
 
@@ -80,4 +87,3 @@ with left:
 with right:
     st.plotly_chart(storage_dispatch_figure(optimized.dispatch.schedule), width="stretch")
 st.caption(f"HiGHS求解状态：{optimized.solver_message}；MIP gap={optimized.mip_gap:.2e}")
-

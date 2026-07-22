@@ -1,5 +1,12 @@
 """固定日前调度的多场景评估。"""
 
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 import streamlit as st
 
 from app.common import configure_page, profiles
@@ -38,4 +45,3 @@ if st.button("运行6类场景", type="primary"):
         st.warning("存在约束违背场景，日前调度需要增加安全裕度或实时修正。")
 else:
     st.info("随机误差使用固定种子复现；场景概率未标定，因此结果不是概率风险。")
-

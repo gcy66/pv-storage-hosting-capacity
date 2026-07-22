@@ -1,5 +1,12 @@
 """光伏承载力交互评估。"""
 
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 import pandas as pd
 import streamlit as st
 
@@ -70,4 +77,3 @@ if submitted:
             st.error(str(exc))
 else:
     st.info("绝对电压口径下，原始IEEE 33节点基准已经低压；建议优先查看相对基准口径。")
-

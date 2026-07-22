@@ -1,5 +1,14 @@
 """Streamlit系统概览页。"""
 
+import sys
+from pathlib import Path
+
+# Streamlit Cloud把入口脚本所在的app目录加入sys.path；显式补入仓库根目录，
+# 使app和src包在本地、云端以及直接页面访问时采用同一导入方式。
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 import streamlit as st
 
 from app.common import baseline, configure_page, network
@@ -37,4 +46,3 @@ with right:
 
 st.subheader("分析闭环")
 st.code("配电网建模 → 时序潮流 → 光伏承载力 → 储能调度 → AC复核 → 选址场景 → 报告导出")
-

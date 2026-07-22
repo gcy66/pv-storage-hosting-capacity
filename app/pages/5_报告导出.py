@@ -1,6 +1,11 @@
 """结果与分析报告导出。"""
 
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import streamlit as st
 
@@ -8,7 +13,7 @@ from app.common import configure_page
 
 
 configure_page("报告导出")
-root = Path(__file__).resolve().parents[2]
+root = ROOT
 output_root = root / "outputs"
 csv_files = sorted(output_root.glob("stage*/*.csv"))
 figure_files = sorted((output_root / "figures").glob("*.png"))

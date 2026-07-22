@@ -1,5 +1,12 @@
 """基础潮流与24小时时序分析。"""
 
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 import streamlit as st
 
 from app.common import configure_page, default_timeseries
@@ -35,4 +42,3 @@ with tab2:
     st.dataframe(result.buses.query("hour == @hour"), width="stretch", hide_index=True)
 with tab3:
     st.dataframe(result.branches.query("hour == @hour"), width="stretch", hide_index=True)
-
